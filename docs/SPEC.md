@@ -2,7 +2,7 @@
 
 Ce que fait la bibliothèque, vu du joueur puis vu d'un autre mod Lyph, et ce qui se passe dans les cas limites. Les choix marqués **(proposé)** attendent la validation de Lyphmeno (questions en bas de page) ; le reste est décidé (handbook, BRAND.md, décision du 2026-12-10, et DECISIONS.md).
 
-_Dernière mise à jour : 2026-12-10._
+_Dernière mise à jour : 2026-12-10 (réponses de Lyphmeno : bouton, opérateurs, licence)._
 
 ## 1. Rôle
 LyphCore est la bibliothèque commune à tous les mods Lyph. Elle fait trois choses, et rien d'autre tant que deux mods n'ont pas besoin d'autre chose :
@@ -20,7 +20,8 @@ Elle n'ajoute ni bloc, ni objet, ni recette. Installée seule, elle ne fait rien
 - LyphCore peut aussi être installé seul (page Modrinth à part, plus tard), sans changer ce qui précède.
 
 ## 3. Le gestionnaire (menu Échap)
-- Un bouton **« Lyph »** dans le menu Échap (en jeu, solo comme multijoueur). Forme et place : **(proposé)** un petit bouton carré avec l'icône Lyph, à gauche du bouton « Options », comme le bouton de langue de l'écran titre, pour ne pas décaler les boutons vanilla ni ceux d'autres mods.
+- Un bouton **« Lyph »** dans le menu Échap (en jeu, solo comme multijoueur). Forme et place (validé par Lyphmeno, 2026-12-10) : un petit bouton carré avec l'icône Lyph, à gauche du bouton « Options », comme le bouton de langue de l'écran titre, pour ne pas décaler les boutons vanilla ni ceux d'autres mods.
+- Pour éviter les conflits avec d'autres mods qui ajoutent des boutons à ce menu : la position est calculée **à partir du bouton « Options » trouvé à l'ouverture de l'écran** (pas de coordonnées fixes) ; si la place est déjà prise par un autre bouton, LyphCore prend la place de secours à droite de « Options », puis le coin en haut à gauche ; une option client permet de déplacer ou de cacher le bouton. Mods à tester (COMPATIBILITY.md) : Mod Menu, et ceux du pack qui touchent au menu Échap.
 - L'écran liste les **mods Lyph installés** (ceux qui ont déclaré leur configuration), avec leur nom et leur version. Un clic sur un mod ouvre ses options.
 - Le même écran s'ouvre aussi depuis la liste des mods du loader : bouton « Config » de NeoForge, et Mod Menu sur Fabric s'il est installé **(proposé)**.
 - Cas « aucun mod Lyph » (LyphCore installé seul) : l'écran dit qu'aucun mod Lyph n'est installé.
@@ -36,7 +37,7 @@ Un bloc ou un objet ne se retire jamais par une option : Minecraft fige la liste
 
 ### Qui peut changer une option serveur
 - En **solo** (et en LAN), le joueur qui héberge le monde.
-- Sur un **serveur**, un joueur de niveau de permission **(proposé)** 2 ou plus (celui des commandes comme `/gamerule`). Les autres voient la valeur, grisée, avec une infobulle « réservé aux opérateurs ».
+- Sur un **serveur**, un **opérateur** (validé par Lyphmeno, 2026-12-10). Techniquement : niveau de permission 2 ou plus, comme les commandes d'op telles que `/gamerule`, ce qui suit le réglage `op-permission-level` du serveur. Les autres voient la valeur, grisée, avec une infobulle « réservé aux opérateurs ».
 - Le serveur vérifie la permission à **chaque** demande de changement : un client modifié ne peut rien changer sans elle.
 - Les options de démarrage se changent dans le menu seulement en solo ; sur un serveur, dans le fichier du serveur.
 
@@ -80,8 +81,5 @@ if (CONFIG.bool("grave.enabled")) { ... }
 - Profils de configuration, import et export.
 
 ## Questions ouvertes (Lyphmeno)
-1. Bouton « Lyph » : petit bouton carré à gauche d'« Options » (§3), ou autre chose ?
-2. Options serveur rangées **par monde** (chaque monde a ses réglages) plutôt qu'une fois pour toute l'installation (§4) ?
-3. Niveau de permission 2 pour changer une option serveur sur un serveur (§4) ?
-4. Comment les autres mods récupèrent LyphCore pour leur build (et leur CI) : un petit dépôt **public** `Lyphmods/maven` qui ne contient que les jars publiés (simple, lisible sans jeton ; les dépôts des mods restent privés), Modrinth Maven (demande la page Modrinth), ou GitHub Packages (demande un jeton même pour lire) ? Proposé : `Lyphmods/maven`.
-5. Licence (la même que les autres mods Lyph).
+1. Options serveur rangées **par monde** (chaque monde a ses réglages) plutôt qu'une fois pour toute l'installation (§4) ?
+2. Comment les autres mods récupèrent LyphCore pour leur build (et leur CI) : un petit dépôt **public** `Lyphmods/maven` qui ne contient que les jars publiés (simple, lisible sans jeton ; les dépôts des mods restent privés), Modrinth Maven (demande la page Modrinth), ou GitHub Packages (demande un jeton même pour lire) ? Proposé : `Lyphmods/maven`.

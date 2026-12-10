@@ -11,5 +11,9 @@ Règles communes Lyph (handbook, ENGINEERING.md) : deux loaders dès le départ,
 ## 2026-12-10 — Package `io.github.lyphmods.core.core`
 Le nommage Lyph donne le package racine `io.github.lyphmods.core` (BRAND.md) et la règle multiloader veut un sous-package `core` en Java pur (ENGINEERING.md). On garde les deux tels quels plutôt que d'inventer une exception : `CoreIsolationTest` et les habitudes des agents restent les mêmes que dans les autres mods.
 
+## 2026-12-10 — Bouton « Lyph », opérateurs, licence
+Réponses de Lyphmeno aux questions de SPEC.md : petit bouton carré à gauche d'« Options », placé à partir de ce bouton et avec des places de secours (SPEC.md §3) ; sur un serveur, seuls les opérateurs changent les options serveur (niveau 2 ou plus, qui suit `op-permission-level`) ; licence All Rights Reserved pour l'instant, comme les autres mods Lyph.
+
 ## Ouvert
-- Les questions de SPEC.md (bouton, options par monde, permission, distribution du jar, licence).
+- Options serveur rangées par monde ou une fois par installation (SPEC.md, question 1).
+- Distribution du jar pour les autres mods (SPEC.md, question 2).

@@ -14,3 +14,4 @@ Règles : Lyphmods/handbook, ENGINEERING.md (API du loader avant les mixins, jam
 | ImmediatelyFast | | Non testé | |
 | Entity Culling | | Non testé | |
 | Lithium | | Non testé | |
+| Mod Menu | | Non testé | Ajoute un bouton « Mods » au menu Échap : vérifier que le bouton « Lyph » ne le chevauche pas (SPEC.md §3) |

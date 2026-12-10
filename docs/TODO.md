@@ -12,7 +12,7 @@ _Dernière mise à jour : 2026-12-10._
 - Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).
 
 ## À décider (Lyphmeno)
-- Les questions ouvertes de SPEC.md : bouton, options par monde, niveau de permission, distribution du jar, licence.
+- Les questions ouvertes de SPEC.md : options serveur par monde, distribution du jar.
 
 ## Plus tard
 - Page Modrinth de LyphCore (installable seule).
