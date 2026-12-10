@@ -57,12 +57,3 @@ sourceSets.configureEach {
 		}
 	}
 }
-
-// Public API only (package `api`, classes and sources): what another mod compiles against,
-// without the rest of LyphCore (docs/API.md, step 1).
-def apiJar = tasks.register('apiJar', Jar) {
-	archiveClassifier = 'api'
-	from(sourceSets.main.output) { include 'io/github/lyphmods/core/api/**' }
-	from(sourceSets.main.java) { include 'io/github/lyphmods/core/api/**' }
-}
-tasks.named('assemble') { dependsOn apiJar }

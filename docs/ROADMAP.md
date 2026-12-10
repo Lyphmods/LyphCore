@@ -9,7 +9,7 @@ Chaque étape se termine par une CI verte sur les deux loaders et, quand il y a 
 - [ ] Vérification en jeu : le mod se charge sur les deux loaders
 
 ## Étapes suivantes
-1. **Modèle de configuration** (Java pur, `core`) : types d'options, sortes, validation, lecture et écriture des fichiers TOML, règle « qui peut changer quoi ». Tests JUnit. API publique (`api`) et API.md.
+1. ✅ code et tests (2026-12-10) — **Modèle de configuration** (Java pur, `core`) : types d'options, sortes, validation, lecture et écriture des fichiers TOML, règle « qui peut changer quoi ». Tests JUnit. API publique (`api`) et API.md.
 2. **Fichiers et cycle de vie** : chargement au démarrage, options serveur par monde, sauvegarde, sur les deux loaders.
 3. **Synchronisation** : envoi des options serveur à la connexion et à chaque changement, demande de changement vérifiée par le serveur.
 4. **Le gestionnaire** : bouton dans le menu Échap, liste des mods, écran d'options (client, serveur grisé selon la permission, démarrage), entrée depuis la liste des mods du loader.
