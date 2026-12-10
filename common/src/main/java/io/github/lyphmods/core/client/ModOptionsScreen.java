@@ -23,6 +23,7 @@ public final class ModOptionsScreen extends OptionsSubScreen {
 	private final LyphConfig config;
 	private final PendingChanges changes = new PendingChanges();
 	private final Runnable onSync = this::onSync;
+	private boolean listening;
 
 	public ModOptionsScreen(Screen parent, LyphConfig config) {
 		super(parent, Minecraft.getInstance().options, Component.literal(modName(config)));
@@ -35,7 +36,11 @@ public final class ModOptionsScreen extends OptionsSubScreen {
 
 	@Override
 	protected void init() {
-		ClientSync.addListener(onSync);
+		// init() runs again on resize and rebuild: listen only once until removed().
+		if (!listening) {
+			ClientSync.addListener(onSync);
+			listening = true;
+		}
 		super.init();
 	}
 
@@ -68,6 +73,7 @@ public final class ModOptionsScreen extends OptionsSubScreen {
 	public void removed() {
 		changes.flush();
 		ClientSync.removeListener(onSync);
+		listening = false;
 		super.removed();
 	}
 
