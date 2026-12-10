@@ -27,6 +27,9 @@ jobs:
         run: chmod +x ./gradlew
       - name: build
         run: ./gradlew :common:build :${{ matrix.loader }}:build
+      - name: publish to a local maven folder
+        # Dry run of publish.yml: checks the publication without touching Lyphmods/maven.
+        run: ./gradlew :common:publishAllPublicationsToStagingRepository :${{ matrix.loader }}:publishAllPublicationsToStagingRepository && find build/maven-repo -type f | sort
       - name: start a dedicated server
         # Catches what compiling cannot: mod metadata, entry points, startup crashes.
         run: bash .github/smoke-server.sh ${{ matrix.loader }}

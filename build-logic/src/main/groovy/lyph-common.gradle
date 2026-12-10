@@ -1,6 +1,7 @@
-// Shared by the three modules: Java version, jar name, metadata expansion.
+// Shared by the three modules: Java version, jar name, metadata expansion, Maven publication.
 plugins {
 	id 'java-library'
+	id 'maven-publish'
 }
 
 base {
@@ -39,5 +40,24 @@ processResources {
 
 	filesMatching(['META-INF/neoforge.mods.toml', 'fabric.mod.json', '*.mixins.json']) {
 		expand expandProps
+	}
+}
+
+// Each module is published as io.github.lyphmods.core:lyph_core-<module>:<version>+<minecraft>.
+// CI publishes into a checkout of Lyphmods/maven placed at build/maven-repo (handbook,
+// ENGINEERING.md; .github/workflows/publish.yml), so Gradle merges maven-metadata.xml with the
+// versions already there.
+publishing {
+	publications {
+		register('mavenJava', MavenPublication) {
+			artifactId = base.archivesName.get()
+			from components.java
+		}
+	}
+	repositories {
+		maven {
+			name = 'staging'
+			url = rootProject.layout.buildDirectory.dir('maven-repo')
+		}
 	}
 }
