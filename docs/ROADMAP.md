@@ -13,7 +13,7 @@ Chaque étape se termine par une CI verte sur les deux loaders et, quand il y a 
 2. ✅ code, CI verte et serveur démarré (2026-12-10), à vérifier en jeu — **Fichiers et cycle de vie** : chargement au démarrage, options serveur par monde, sauvegarde, sur les deux loaders.
 3. ✅ code, CI verte (2026-12-10), à vérifier en jeu avec le premier mod qui déclare des options serveur — **Synchronisation** : envoi des options serveur à la connexion et à chaque changement, demande de changement vérifiée par le serveur.
 4. ✅ code, CI verte (2026-12-10), à vérifier en jeu — **Le gestionnaire** : bouton dans le menu Échap, liste des mods, écran d'options (client, serveur grisé selon la permission, démarrage), entrée depuis la liste des mods de NeoForge.
-5. **Distribution** — publication dans `Lyphmods/maven` prête (`publish.yml`, à chaque tag `v*`) ; **bloquée sur le jeton** `MAVEN_TOKEN` (TODO.md). Puis première version 0.1.0, doc d'intégration dans API.md, migration de LyphSleepingBag et LyphBackpack.
+5. **Distribution** — publication automatique dans `Lyphmods/maven` (`publish.yml` : à chaque push sur `main` dont la version n'est pas encore publiée, puis tag `v<version>` posé par la CI), jeton `MAVEN_TOKEN` en place (2026-12-10). Puis première version 0.1.0, doc d'intégration dans API.md, migration de LyphSleepingBag et LyphBackpack.
 
 ## Dette technique
 - Icône du bouton provisoire (dessinée par code) : à refaire avec la direction artistique (handbook, STYLE.md).

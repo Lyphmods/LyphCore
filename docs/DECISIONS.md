@@ -30,5 +30,8 @@ Même en solo, un changement d'option serveur passe par un paquet vers le serveu
 ## 2026-12-10 — Curseurs appliqués après le dernier mouvement
 Un curseur ne change l'option que 8 ticks après le dernier mouvement (ou à la fermeture de l'écran) : sinon, glisser enverrait un paquet et réécrirait le fichier à chaque cran.
 
+## 2026-12-10 — Publier en montant la version sur `main`
+Décision de Lyphmeno : une version est publiée dans Lyphmods/maven dès qu'elle arrive sur `main` sans y être déjà (`publish.yml`), et la CI pose le tag `v<version>`. Sortir une version = monter `version` dans `gradle.properties`. Pourquoi : une session cloud ne peut pas pousser de tag. Chaque publication reste visible (commit dans Lyphmods/maven, tag dans LyphCore). Écarté : un tag créé à la main par Lyphmeno à chaque version.
+
 ## Ouvert
 _(Rien.)_

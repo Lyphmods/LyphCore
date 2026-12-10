@@ -1,10 +1,18 @@
-# Publishes LyphCore to the public Maven repository Lyphmods/maven when a version tag (v0.1.0…)
-# is pushed (handbook, ENGINEERING.md). Needs the secret MAVEN_TOKEN: a fine-grained token of
-# Lyphmeno with "Contents: read and write" on Lyphmods/maven only.
+# Publishes LyphCore to the public Maven repository Lyphmods/maven (handbook, ENGINEERING.md):
+# on each push to main whose version (gradle.properties) is not published yet, then tags the
+# commit v<version>. To release, bump `version` on main (decision of Lyphmeno, 2026-12-10).
+# Needs the secret MAVEN_TOKEN: a fine-grained token of Lyphmeno with "Contents: read and
+# write" on Lyphmods/maven only (expiry: see docs/TODO.md).
 name: publish
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish
 
 jobs:
   publish:
@@ -12,30 +20,49 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
-      - name: check the tag matches gradle.properties
+      - name: check whether this version is already published
+        id: version
         run: |
           version=$(grep '^version=' gradle.properties | cut -d= -f2)
-          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME does not match version=$version"; exit 1; }
+          minecraft=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
+          full="$version+$minecraft"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          url="https://raw.githubusercontent.com/Lyphmods/maven/main/io/github/lyphmods/core/lyph_core-common/$full/lyph_core-common-$full.pom"
+          if curl -sfI "$url" > /dev/null; then
+            echo "$full is already published, nothing to do"; echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publishing $full"; echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: checkout Lyphmods/maven into build/maven-repo
+        if: steps.version.outputs.publish == 'true'
         uses: actions/checkout@v6
         with:
           repository: Lyphmods/maven
           token: ${{ secrets.MAVEN_TOKEN }}
           path: build/maven-repo
       - name: setup jdk
+        if: steps.version.outputs.publish == 'true'
         uses: actions/setup-java@v5
         with:
           java-version: '25'
           distribution: 'microsoft'
       - name: setup gradle
+        if: steps.version.outputs.publish == 'true'
         uses: gradle/actions/setup-gradle@v6
       - name: build and publish
+        if: steps.version.outputs.publish == 'true'
         run: chmod +x ./gradlew && ./gradlew build publishAllPublicationsToStagingRepository
       - name: push to Lyphmods/maven
+        if: steps.version.outputs.publish == 'true'
         working-directory: build/maven-repo
         run: |
           git config user.name "Lyphmeno"
           git config user.email "Lyphmeno@users.noreply.github.com"
           git add -A
-          git commit -m "chore: publish lyphcore ${GITHUB_REF_NAME#v}"
+          git commit -m "chore: publish lyphcore ${{ steps.version.outputs.version }}"
           git push
+      - name: tag the release
+        if: steps.version.outputs.publish == 'true'
+        run: |
+          git tag "v${{ steps.version.outputs.version }}"
+          git push origin "v${{ steps.version.outputs.version }}"
