@@ -11,7 +11,8 @@
 	"license": "${license}",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["io.github.lyphmods.core.fabric.LyphCoreFabric"]
+		"main": ["io.github.lyphmods.core.fabric.LyphCoreFabric"],
+		"client": ["io.github.lyphmods.core.fabric.LyphCoreFabricClient"]
 	},
 	"depends": {
 		"fabricloader": ">=${fabric_loader_version}",

@@ -1,0 +1,19 @@
+{
+	"lyph_core.button": "Lyph mods",
+	"lyph_core.screen.mods": "Lyph mods",
+	"lyph_core.screen.no_mods": "No Lyph mod is installed.",
+	"lyph_core.scope.client": "For you",
+	"lyph_core.scope.server": "For everyone in this world",
+	"lyph_core.scope.startup": "At the next launch",
+	"lyph_core.access.operators_only": "Only operators can change this on this server.",
+	"lyph_core.access.not_on_this_server": "Not available: this server does not run LyphCore.",
+	"lyph_core.access.open_a_world": "Open a world to change this option.",
+	"lyph_core.access.in_server_file": "Set in the server's configuration file.",
+	"lyph_core.restart_pending": "Takes effect at the next launch.",
+	"lyph_core.default": "Default: %s",
+	"lyph_core.config.pause_button": "Lyph button",
+	"lyph_core.config.pause_button.tooltip": "Where the Lyph button goes in the pause menu.",
+	"lyph_core.config.pause_button.auto": "Automatic",
+	"lyph_core.config.pause_button.top_left": "Top left",
+	"lyph_core.config.pause_button.hidden": "Hidden"
+}
