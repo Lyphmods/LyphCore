@@ -5,11 +5,11 @@ Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attend
 _Dernière mise à jour : 2026-12-10._
 
 ## Priorités
-1. Dépôt multiloader et CI verte (étape 0).
+1. Vérification en jeu : le mod se charge (étape 0).
 2. Étape 1 : modèle de configuration.
 
 ## À vérifier en jeu (Lyphmeno)
-_(Rien pour l'instant.)_
+- Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).
 
 ## À décider (Lyphmeno)
 - Les questions ouvertes de SPEC.md : bouton, options par monde, niveau de permission, distribution du jar, licence.

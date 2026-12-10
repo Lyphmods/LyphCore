@@ -4,7 +4,7 @@ Chaque étape se termine par une CI verte sur les deux loaders et, quand il y a 
 
 ## Étape en cours : 0. Mise en place
 - [x] Docs de départ et spécification (2026-12-10)
-- [ ] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3, CI verte sur les deux loaders
+- [x] Dépôt multiloader (`common/`, `fabric/`, `neoforge/`), Minecraft 26.3, CI verte et serveur démarré sur les deux loaders (2026-12-10)
 - [ ] Réponses aux questions ouvertes de la spécification
 - [ ] Vérification en jeu : le mod se charge sur les deux loaders
 
