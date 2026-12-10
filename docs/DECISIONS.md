@@ -18,5 +18,17 @@ Réponses de Lyphmeno aux questions de SPEC.md : petit bouton carré à gauche d
 - Options serveur rangées dans la sauvegarde du monde : sur un serveur dédié c'est un réglage par serveur, en solo un par monde. Proposition acceptée par Lyphmeno (« mieux par serveur » : c'est le cas).
 - Les autres mods récupèrent LyphCore par le dépôt Maven public `Lyphmods/maven`, créé par Lyphmeno le 2026-12-10 (règle commune : handbook, ENGINEERING.md). Écarté : copie dans `libs/` de chaque mod, GitHub Packages, Modrinth Maven (demande d'abord la page Modrinth).
 
+## 2026-12-10 — Place du bouton : au bout de la rangée d'icônes du menu Échap
+En codant, il est apparu que le menu Échap de 26.3 a déjà une rangée de petites icônes carrées (signalement de bug ; NeoForge y met son icône « Mods »). Le bouton Lyph, validé « petit bouton carré à gauche d'Options », s'y place en premier choix : c'est le même type de bouton, et l'endroit où un joueur de 26.3 cherche ce genre d'icône. « À gauche d'Options » reste le deuxième choix, le coin en haut à gauche le troisième. À changer si Lyphmeno préfère l'ordre d'origine (une ligne dans `PauseButton.spots`).
+
+## 2026-12-10 — Fichiers serveur dans `<monde>/lyph/`
+NeoForge 26.3 a renommé son propre dossier par monde (`serverconfig` → `syncedconfig`) ; LyphCore utilise son propre dossier `lyph/` pour ne dépendre d'aucun des deux et rester identique sur Fabric.
+
+## 2026-12-10 — Un seul chemin pour changer une option serveur
+Même en solo, un changement d'option serveur passe par un paquet vers le serveur (intégré), qui vérifie la permission, enregistre et renvoie les valeurs à tous. Un seul chemin à tester, et la règle « le serveur vérifie toujours » n'a pas d'exception.
+
+## 2026-12-10 — Curseurs appliqués après le dernier mouvement
+Un curseur ne change l'option que 8 ticks après le dernier mouvement (ou à la fermeture de l'écran) : sinon, glisser enverrait un paquet et réécrirait le fichier à chaque cran.
+
 ## Ouvert
 _(Rien.)_

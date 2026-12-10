@@ -2,7 +2,7 @@
 
 Ce que fait la bibliothèque, vu du joueur puis vu d'un autre mod Lyph, et ce qui se passe dans les cas limites. Les choix marqués **(proposé)** attendent la validation de Lyphmeno (questions en bas de page) ; le reste est décidé (handbook, BRAND.md, décision du 2026-12-10, et DECISIONS.md).
 
-_Dernière mise à jour : 2026-12-10 (réponses de Lyphmeno : bouton, opérateurs, licence)._
+_Dernière mise à jour : 2026-12-10 (étapes 1 à 4 codées)._
 
 ## 1. Rôle
 LyphCore est la bibliothèque commune à tous les mods Lyph. Elle fait trois choses, et rien d'autre tant que deux mods n'ont pas besoin d'autre chose :
@@ -21,16 +21,16 @@ Elle n'ajoute ni bloc, ni objet, ni recette. Installée seule, elle ne fait rien
 
 ## 3. Le gestionnaire (menu Échap)
 - Un bouton **« Lyph »** dans le menu Échap (en jeu, solo comme multijoueur). Forme et place (validé par Lyphmeno, 2026-12-10) : un petit bouton carré avec l'icône Lyph, à gauche du bouton « Options », comme le bouton de langue de l'écran titre, pour ne pas décaler les boutons vanilla ni ceux d'autres mods.
-- Pour éviter les conflits avec d'autres mods qui ajoutent des boutons à ce menu : la position est calculée **à partir du bouton « Options » trouvé à l'ouverture de l'écran** (pas de coordonnées fixes) ; si la place est déjà prise par un autre bouton, LyphCore prend la place de secours à droite de « Options », puis le coin en haut à gauche ; une option client permet de déplacer ou de cacher le bouton. Mods à tester (COMPATIBILITY.md) : Mod Menu, et ceux du pack qui touchent au menu Échap.
+- Le menu Échap de 26.3 a déjà une rangée de petites icônes carrées (signalement de bug, et l'icône « Mods » de NeoForge) : le bouton Lyph se met **au bout de cette rangée**, à la même taille. S'il n'y en a pas, ou si la place est prise, il va à gauche d'« Options », puis en haut à gauche. Les positions sont calculées **à partir des boutons réellement présents** à l'ouverture de l'écran (pas de coordonnées fixes), et une place déjà prise par un autre bouton n'est jamais utilisée. L'option client « Bouton Lyph » (Automatique, En haut à gauche, Caché) permet de le déplacer ou de le cacher. Mods à tester (COMPATIBILITY.md) : Mod Menu, et ceux du pack qui touchent au menu Échap.
 - L'écran liste les **mods Lyph installés** (ceux qui ont déclaré leur configuration), avec leur nom et leur version. Un clic sur un mod ouvre ses options.
-- Le même écran s'ouvre aussi depuis la liste des mods du loader : bouton « Config » de NeoForge, et Mod Menu sur Fabric s'il est installé **(proposé)**.
+- Le même écran s'ouvre aussi depuis la liste des mods du loader : bouton « Config » de NeoForge (fait) ; Mod Menu sur Fabric s'il est installé (plus tard, TODO.md).
 - Cas « aucun mod Lyph » (LyphCore installé seul) : l'écran dit qu'aucun mod Lyph n'est installé.
 
 ## 4. Les trois sortes d'options
 | Sorte | Exemples | Qui décide | Effet | Où c'est rangé |
 |---|---|---|---|---|
 | **Client** | affichage, sons, infobulles | chaque joueur, pour lui | immédiat | `config/lyph/<mod_id>-client.toml` sur sa machine |
-| **Serveur** (gameplay) | la tombe à la mort | le propriétaire du monde, pour tous | immédiat, envoyé aux joueurs connectés | dans la sauvegarde du monde : `<monde>/serverconfig/<mod_id>-server.toml` (donc un réglage par serveur dédié, et un par monde en solo) ; un nouveau monde part des valeurs par défaut |
+| **Serveur** (gameplay) | la tombe à la mort | le propriétaire du monde, pour tous | immédiat, envoyé aux joueurs connectés | dans la sauvegarde du monde : `<monde>/lyph/<mod_id>-server.toml` (donc un réglage par serveur dédié, et un par monde en solo) ; un nouveau monde part des valeurs par défaut |
 | **Démarrage** (contenu enregistré) | couper une recette, un comportement d'objet | le propriétaire de l'instance | au prochain lancement du jeu ou du serveur (signalé « redémarrage nécessaire ») | `config/lyph/<mod_id>-startup.toml` |
 
 Un bloc ou un objet ne se retire jamais par une option : Minecraft fige la liste au lancement et les mondes qui le contiennent l'abîmeraient. Le désinstaller, c'est retirer le jar.
@@ -48,29 +48,25 @@ Un bloc ou un objet ne se retire jamais par une option : Minecraft fige la liste
 - **Fichier absent** : créé avec les valeurs par défaut et un commentaire par option.
 - **Deux opérateurs changent la même option** au même moment : le dernier arrivé au serveur gagne, et tous les clients reçoivent la valeur finale.
 
-## 5. Types d'options (proposé)
+## 5. Types d'options
 Booléen, entier borné (curseur), nombre décimal borné, énumération (liste de choix). D'autres types seulement quand un mod en a besoin.
 
 Chaque option a : une clé (`snake_case`, unique dans le mod, groupable par préfixe : `grave.enabled`), une valeur par défaut, sa sorte (§4), et ses textes traduits dans le fichier de langue du mod (`<mod_id>.config.<clé>` et `<mod_id>.config.<clé>.tooltip`).
 
-## 6. Format des fichiers (proposé)
+## 6. Format des fichiers
 TOML simple, lisible et modifiable à la main, une option par ligne, son commentaire au-dessus (description, valeur par défaut, bornes). Lu et écrit par LyphCore lui-même (package `core`, Java pur) : pas de bibliothèque de configuration tierce (handbook, ENGINEERING.md).
 
 ## 7. Pour un autre mod Lyph : l'API
 Les autres mods récupèrent LyphCore depuis le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (handbook, ENGINEERING.md) : un jar par loader à embarquer (`lyph_core-fabric`, `lyph_core-neoforge`) et le jar commun pour compiler leur module `common`. La CI de LyphCore y publie chaque version (étape 5).
 
-Esquisse **(proposé)**, à figer à l'étape 1 dans API.md :
+Esquisse ; l'API réelle et ses règles sont dans [API.md](API.md) :
 
 ```java
 public static final LyphConfig CONFIG = LyphConfig.builder("lyph_essentials")
 		.server("grave.enabled", true)
 		.client("zoom.key_hold", false)
 		.startup("grave.recipe_enabled", true)
-		.intRange("grave.despawn_minutes", 30, 0, 600, Scope.SERVER)
-		.build();
-
-// à l'usage
-if (CONFIG.bool("grave.enabled")) { ... }
+		...
 ```
 
 - Le mod déclare sa configuration au démarrage (`LyphCore.register(CONFIG)`) ; c'est ce qui le fait apparaître dans le gestionnaire.

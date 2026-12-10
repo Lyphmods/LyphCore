@@ -3,8 +3,14 @@
 Règles : Lyphmods/handbook, ENGINEERING.md (API du loader avant les mixins, jamais `@Overwrite`, MixinExtras plutôt que `@Redirect`, `compat/` isolé).
 
 ## Nos mixins
+Aucun : le bouton passe par les événements d'écran des loaders (`ScreenEvents.AFTER_INIT`, `ScreenEvent.Init.Post`), le réseau par leurs API.
+
 | Mixin | Loader | Cible | Type | Pourquoi aucune API ne convient | Risque de conflit |
 |---|---|---|---|---|---|
+
+## Points de friction connus
+- **Menu Échap** : d'autres mods y ajoutent des boutons. Le bouton Lyph se place d'après les boutons réellement présents et ne prend jamais une place occupée (SPEC.md §3) ; s'il n'en trouve aucune, il ne s'affiche pas et le journal le dit. L'option « Bouton Lyph » permet de le déplacer ou de le cacher.
+- **Canaux réseau** : optionnels sur NeoForge ; un client ou un serveur sans LyphCore se connecte normalement.
 
 ## Mods cibles
 | Mod | Version testée | État | Notes |
