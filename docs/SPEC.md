@@ -30,7 +30,7 @@ Elle n'ajoute ni bloc, ni objet, ni recette. Installée seule, elle ne fait rien
 | Sorte | Exemples | Qui décide | Effet | Où c'est rangé |
 |---|---|---|---|---|
 | **Client** | affichage, sons, infobulles | chaque joueur, pour lui | immédiat | `config/lyph/<mod_id>-client.toml` sur sa machine |
-| **Serveur** (gameplay) | la tombe à la mort | le propriétaire du monde, pour tous | immédiat, envoyé aux joueurs connectés | **(proposé)** dans la sauvegarde du monde : `<monde>/serverconfig/<mod_id>-server.toml` ; un nouveau monde part des valeurs par défaut |
+| **Serveur** (gameplay) | la tombe à la mort | le propriétaire du monde, pour tous | immédiat, envoyé aux joueurs connectés | dans la sauvegarde du monde : `<monde>/serverconfig/<mod_id>-server.toml` (donc un réglage par serveur dédié, et un par monde en solo) ; un nouveau monde part des valeurs par défaut |
 | **Démarrage** (contenu enregistré) | couper une recette, un comportement d'objet | le propriétaire de l'instance | au prochain lancement du jeu ou du serveur (signalé « redémarrage nécessaire ») | `config/lyph/<mod_id>-startup.toml` |
 
 Un bloc ou un objet ne se retire jamais par une option : Minecraft fige la liste au lancement et les mondes qui le contiennent l'abîmeraient. Le désinstaller, c'est retirer le jar.
@@ -57,6 +57,8 @@ Chaque option a : une clé (`snake_case`, unique dans le mod, groupable par pré
 TOML simple, lisible et modifiable à la main, une option par ligne, son commentaire au-dessus (description, valeur par défaut, bornes). Lu et écrit par LyphCore lui-même (package `core`, Java pur) : pas de bibliothèque de configuration tierce (handbook, ENGINEERING.md).
 
 ## 7. Pour un autre mod Lyph : l'API
+Les autres mods récupèrent LyphCore depuis le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (handbook, ENGINEERING.md) : un jar par loader à embarquer (`lyph_core-fabric`, `lyph_core-neoforge`) et le jar commun pour compiler leur module `common`. La CI de LyphCore y publie chaque version (étape 5).
+
 Esquisse **(proposé)**, à figer à l'étape 1 dans API.md :
 
 ```java
@@ -81,5 +83,4 @@ if (CONFIG.bool("grave.enabled")) { ... }
 - Profils de configuration, import et export.
 
 ## Questions ouvertes (Lyphmeno)
-1. Options serveur rangées **par monde** (chaque monde a ses réglages) plutôt qu'une fois pour toute l'installation (§4) ?
-2. Comment les autres mods récupèrent LyphCore pour leur build (et leur CI) : un petit dépôt **public** `Lyphmods/maven` qui ne contient que les jars publiés (simple, lisible sans jeton ; les dépôts des mods restent privés), Modrinth Maven (demande la page Modrinth), ou GitHub Packages (demande un jeton même pour lire) ? Proposé : `Lyphmods/maven`.
+_(Aucune. Réglé le 2026-12-10, voir DECISIONS.md.)_
