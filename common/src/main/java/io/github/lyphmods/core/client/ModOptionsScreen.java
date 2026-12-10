@@ -72,7 +72,7 @@ public final class ModOptionsScreen extends OptionsSubScreen {
 	}
 
 	private void onSync() {
-		if (minecraft != null && minecraft.screen == this) {
+		if (minecraft != null && minecraft.gui.screen() == this) {
 			changes.flush();
 			rebuildWidgets();
 		}

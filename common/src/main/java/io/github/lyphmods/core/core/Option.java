@@ -119,6 +119,11 @@ public final class Option<T> implements ConfigOption<T> {
 		return type.format(value);
 	}
 
+	/** The default value, as text. */
+	public String defaultAsText() {
+		return type.format(defaultValue);
+	}
+
 	/** The saved value, as text (the file form). */
 	public String savedAsText() {
 		return type.format(saved);

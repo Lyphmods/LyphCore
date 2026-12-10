@@ -43,7 +43,7 @@ final class OptionWidgets {
 		if (access != EditAccess.EDITABLE) {
 			text.append(Component.translatable("lyph_core.access." + access.name().toLowerCase(Locale.ROOT)).withStyle(ChatFormatting.GRAY)).append("\n");
 		}
-		text.append(Component.translatable("lyph_core.default", option.type().format(option.defaultValue())).withStyle(ChatFormatting.DARK_GRAY));
+		text.append(Component.translatable("lyph_core.default", option.defaultAsText()).withStyle(ChatFormatting.DARK_GRAY));
 		return Tooltip.create(text);
 	}
 
