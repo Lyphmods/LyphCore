@@ -52,4 +52,47 @@ Clés : minuscules, chiffres et `_`, groupées par points (`grave.enabled`), uni
 | `<mod_id>.config.<clé>.<constante en minuscules>` | Nom de chaque choix d'une option `choice` |
 
 ## Récupérer LyphCore dans un mod
-Par le dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (handbook, ENGINEERING.md) ; le détail du `build.gradle` (dépendance et jar-in-jar sur chaque loader) sera ajouté ici à l'étape 5, avec la première version publiée.
+Versions publiées : dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (handbook, ENGINEERING.md), coordonnées `io.github.lyphmods.core:lyph_core-<module>:<version>+<minecraft>` (première : `0.1.0+26.3`, 2026-12-11). Ce montage sera validé lors de la migration de LyphSleepingBag (première intégration réelle) ; corriger ici ce qui ne marche pas.
+
+`gradle.properties` du mod :
+```properties
+lyph_core_version=0.1.0+26.3
+```
+
+Dépôt, dans `settings.gradle` (`dependencyResolutionManagement`) ou dans le plugin `lyph-common` de `build-logic` :
+```groovy
+repositories {
+	maven {
+		name = 'Lyph'
+		url = 'https://raw.githubusercontent.com/Lyphmods/maven/main'
+		content { includeGroupAndSubgroups('io.github.lyphmods') }
+	}
+}
+```
+
+Dépendances :
+```groovy
+// common/build.gradle : compiler contre l'API
+compileOnly "io.github.lyphmods.core:lyph_core-common:${lyph_core_version}"
+
+// fabric/build.gradle : embarquer (jar-in-jar)
+include(implementation("io.github.lyphmods.core:lyph_core-fabric:${lyph_core_version}"))
+
+// neoforge/build.gradle : embarquer (jar-in-jar ; ModDevGradle accepte alors toute version égale ou plus récente)
+jarJar(implementation("io.github.lyphmods.core:lyph_core-neoforge:${lyph_core_version}"))
+```
+
+Déclarer la dépendance au loader (version minimale de l'API utilisée) :
+- `fabric.mod.json` : `"depends": { "lyph_core": ">=0.1.0" }`
+- `neoforge.mods.toml` :
+```toml
+[[dependencies.${mod_id}]]
+modId = "lyph_core"
+type = "required"
+versionRange = "[0.1.0,)"
+ordering = "NONE"
+side = "BOTH"
+```
+
+## Sortir une nouvelle version de LyphCore
+Monter `version` dans `gradle.properties` (SemVer : correctif, ou version mineure pour un ajout à l'API) et pousser sur `main` après une CI verte sur `ci-check` : `publish.yml` publie dans Lyphmods/maven et pose le tag `v<version>` (DECISIONS.md, 2026-12-10). Puis monter `lyph_core_version` dans les mods qui ont besoin de la nouveauté.

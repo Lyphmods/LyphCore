@@ -2,12 +2,11 @@
 
 Vue courte. Le détail est dans [ROADMAP.md](ROADMAP.md), le comportement attendu dans [SPEC.md](SPEC.md). **À mettre à jour à chaque fin de tâche.**
 
-_Dernière mise à jour : 2026-12-10._
+_Dernière mise à jour : 2026-12-11._
 
 ## Priorités
-1. Première publication 0.1.0 dans Lyphmods/maven (automatique au push sur `main`), puis doc d'intégration dans API.md.
-2. Vérification en jeu des étapes 0, 2 et 4 (IN_GAME_TESTING.md).
-3. Migration de LyphSleepingBag et LyphBackpack vers LyphCore.
+1. Vérification en jeu des étapes 0, 2 et 4 (IN_GAME_TESTING.md).
+2. Migration de LyphSleepingBag et LyphBackpack vers LyphCore 0.1.0 (API.md, « Récupérer LyphCore dans un mod »).
 
 ## À vérifier en jeu (Lyphmeno)
 - Le mod se charge sur Fabric et sur NeoForge (IN_GAME_TESTING.md, « Mise en place »).
