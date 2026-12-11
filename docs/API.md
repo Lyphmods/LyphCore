@@ -25,7 +25,7 @@ puis, dans l'initialisation commune du mod (appelée par les deux loaders) :
 LyphConfigs.register(EssentialsConfig.CONFIG);
 ```
 
-L'appel peut avoir lieu avant que LyphCore lui-même ait démarré : la configuration est prise en compte dès qu'il démarre.
+L'appel peut avoir lieu avant que LyphCore lui-même ait démarré (c'est le cas sur Fabric, qui ne garantit pas l'ordre des points d'entrée) : la configuration est prise en compte dès qu'il démarre.
 
 ## Lire et réagir
 - `GRAVE.get()` : la valeur en vigueur. Pour une option serveur côté client : celle du serveur s'il fait tourner LyphCore, sinon la valeur par défaut. Pour une option de démarrage : celle lue au lancement.
@@ -52,7 +52,7 @@ Clés : minuscules, chiffres et `_`, groupées par points (`grave.enabled`), uni
 | `<mod_id>.config.<clé>.<constante en minuscules>` | Nom de chaque choix d'une option `choice` |
 
 ## Récupérer LyphCore dans un mod
-Versions publiées : dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (handbook, ENGINEERING.md), coordonnées `io.github.lyphmods.core:lyph_core-<module>:<version>+<minecraft>` (première : `0.1.0+26.3`, 2026-12-11). Ce montage sera validé lors de la migration de LyphSleepingBag (première intégration réelle) ; corriger ici ce qui ne marche pas.
+Versions publiées : dépôt Maven public [Lyphmods/maven](https://github.com/Lyphmods/maven) (handbook, ENGINEERING.md), coordonnées `io.github.lyphmods.core:lyph_core-<module>:<version>+<minecraft>` (première : `0.1.0+26.3`, 2026-12-11). Montage validé par LyphEssentials (2026-12-11) : LyphCore embarqué et chargé sur les deux loaders.
 
 `gradle.properties` du mod :
 ```properties
@@ -82,14 +82,14 @@ include(implementation("io.github.lyphmods.core:lyph_core-fabric:${lyph_core_ver
 jarJar(implementation("io.github.lyphmods.core:lyph_core-neoforge:${lyph_core_version}"))
 ```
 
-Déclarer la dépendance au loader (version minimale de l'API utilisée) :
-- `fabric.mod.json` : `"depends": { "lyph_core": ">=0.1.0" }`
+Déclarer la dépendance au loader (version minimale de l'API utilisée). Avec le montage Lyph, mettre `lyph_core_version_min=0.1.0` dans `gradle.properties` et l'ajouter à la liste `expandProps` de `processResources` (plugin `lyph-common`), puis écrire `${lyph_core_version_min}` dans les deux fichiers :
+- `fabric.mod.json` : `"depends": { "lyph_core": ">=${lyph_core_version_min}" }`
 - `neoforge.mods.toml` :
 ```toml
 [[dependencies.${mod_id}]]
 modId = "lyph_core"
 type = "required"
-versionRange = "[0.1.0,)"
+versionRange = "[${lyph_core_version_min},)"
 ordering = "NONE"
 side = "BOTH"
 ```
